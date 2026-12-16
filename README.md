@@ -2,7 +2,7 @@
 
 Game tebak kata bahasa Indonesia bergaya Wordle, dengan tampilan bertema **Batik Soga** (cokelat hangat, krem, dan mustard). Dibuat dengan HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa library.
 
-**Main sekarang:** https://xeroedels.github.io/kata-soga/
+**Main sekarang:** [https://xeroedels.github.io/kata-soga/](https://xeroedels.github.io/kata-soga/)
 
 ## Cara bermain
 
