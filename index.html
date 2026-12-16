@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kata Soga</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <meta name="theme-color" content="#2b1d14" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%232b1d14'/><text x='50' y='72' font-size='64' text-anchor='middle' font-family='serif' font-weight='bold' fill='%23d9a441'>K</text></svg>"
+    />
+  </head>
+  <body>
+    <header id="top">
+      <h1>Kata Soga</h1>
+      <button id="help" aria-label="Cara Bermain">?</button>
+    </header>
+    <div id="message"></div>
+    <div id="actions">
+      <button id="restart" hidden>Mulai Ulang</button>
+      <button id="share" hidden>Bagikan hasil</button>
+    </div>
+    <div id="board"></div>
+    <div id="keyboard"></div>
+    <div id="modal" hidden>
+      <div
+        class="modal-box"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+      >
+        <h2 id="modal-title">Cara bermain</h2>
+        <p>
+          Tebak kata 5 huruf dalam 6 kesempatan. Tiap tebakan harus kata yang
+          ada di daftar.
+        </p>
+        <p>Warna kotak menunjukkan seberapa dekat tebakanmu:</p>
+
+        <div class="example">
+          <div class="tile correct">B</div>
+          <div class="tile filled">U</div>
+          <div class="tile filled">N</div>
+          <div class="tile filled">G</div>
+          <div class="tile filled">A</div>
+        </div>
+        <p><b>B</b> ada di kata dan posisinya tepat.</p>
+
+        <div class="example">
+          <div class="tile filled">S</div>
+          <div class="tile present">A</div>
+          <div class="tile filled">Y</div>
+          <div class="tile filled">U</div>
+          <div class="tile filled">R</div>
+        </div>
+        <p><b>A</b> ada di kata, tapi posisinya salah.</p>
+
+        <div class="example">
+          <div class="tile filled">T</div>
+          <div class="tile filled">E</div>
+          <div class="tile absent">M</div>
+          <div class="tile filled">A</div>
+          <div class="tile filled">N</div>
+        </div>
+        <p><b>M</b> tidak ada di kata.</p>
+
+        <button id="close-help">Mengerti</button>
+      </div>
+    </div>
+    <script src="words.js"></script>
+    <script src="answers.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
