@@ -25,6 +25,7 @@
     <div id="actions">
       <button id="restart" hidden>Mulai Ulang</button>
       <button id="share" hidden>Bagikan hasil</button>
+      <button id="meaning-btn" hidden>Makna Kata</button>
     </div>
     <div id="board"></div>
     <div id="keyboard"></div>
@@ -72,8 +73,18 @@
         <button id="close-help">Mengerti</button>
       </div>
     </div>
+    <div id="meaning-modal" hidden>
+      <div class="modal-box" role="dialog" aria-modal="true">
+        <p class="meaning-label">Makna kata</p>
+        <h2 id="meaning-word"></h2>
+        <p id="meaning-en"></p>
+        <p id="meaning-id"></p>
+        <button id="close-meaning">Lanjut</button>
+      </div>
+    </div>
     <script src="words.js"></script>
     <script src="answers.js"></script>
+    <script src="meanings.js"></script>
     <script src="game.js"></script>
   </body>
 </html>
