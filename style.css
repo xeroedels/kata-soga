@@ -294,7 +294,8 @@ h1 {
   font-size: 1.3rem;
 }
 
-#close-help {
+#close-help,
+#close-meaning {
   display: block;
   margin: 16px auto 0;
   padding: 10px 24px;
@@ -302,6 +303,49 @@ h1 {
   border-radius: 6px;
   background: var(--correct);
   color: var(--text);
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+#modal,
+#meaning-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+
+#modal[hidden],
+#meaning-modal[hidden] {
+  display: none;
+}
+.meaning-label {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+#meaning-word {
+  font-size: 2rem;
+  letter-spacing: 3px;
+  margin: 4px 0 12px;
+}
+
+#meaning-en {
+  font-weight: bold;
+}
+
+#meaning-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: var(--tile-filled);
+  color: #2b1d14;
   font-size: 1rem;
   font-weight: bold;
   cursor: pointer;
