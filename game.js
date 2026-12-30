@@ -39,6 +39,32 @@ modalEl.addEventListener("click", (e) => {
   if (e.target === modalEl) closeHelp();
 });
 
+const meaningBtnEl = document.getElementById("meaning-btn");
+const meaningModalEl = document.getElementById("meaning-modal");
+
+function openMeaning() {
+  const m = MEANINGS[secret];
+  if (!m) return;
+  document.getElementById("meaning-word").textContent = secret.toUpperCase();
+  document.getElementById("meaning-en").textContent = m.en;
+  document.getElementById("meaning-id").textContent = m.id;
+  meaningModalEl.hidden = false;
+}
+
+function closeMeaning() {
+  meaningModalEl.hidden = true;
+  document.getElementById("close-meaning").blur();
+  meaningBtnEl.blur();
+}
+
+meaningBtnEl.addEventListener("click", openMeaning);
+document
+  .getElementById("close-meaning")
+  .addEventListener("click", closeMeaning);
+meaningModalEl.addEventListener("click", (e) => {
+  if (e.target === meaningModalEl) closeMeaning();
+});
+
 function buildBoard() {
   for (let r = 0; r < ROWS; r++) {
     const row = document.createElement("div");
@@ -256,12 +282,14 @@ function submitGuess() {
         messageEl.textContent = "Kamu menang! 🎉";
         gameOver = true;
         celeberate(row);
+        setTimeout(openMeaning, 1400);
         showEndButtons();
       } else if (row === ROWS - 1) {
         messageEl.textContent = "Kalah. Katanya: " + secret.toUpperCase();
         gameOver = true;
         celeberate(row);
         showEndButtons();
+        setTimeout(openMeaning, 600);
       }
     },
     COLS * 300 + 200
@@ -281,6 +309,7 @@ function newGame() {
   busy = false;
   messageEl.textContent = "";
   restartEl.hidden = true;
+  meaningBtnEl.hidden = true;
   shareEl.hidden = true;
   boardEl.innerHTML = "";
   keyboardEl.innerHTML = "";
@@ -291,6 +320,7 @@ function newGame() {
 function showEndButtons() {
   restartEl.hidden = false;
   shareEl.hidden = false;
+  meaningBtnEl.hidden = false;
 }
 
 function buildShareText() {
